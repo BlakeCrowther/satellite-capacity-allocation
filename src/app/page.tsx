@@ -32,7 +32,7 @@ export default function Home() {
   const [h3Resolution, setH3Resolution] = useState(DEFAULT_H3_RESOLUTION);
 
   return (
-    <main className='h-screen w-screen overflow-hidden relative'>
+    <main className="h-screen w-screen overflow-hidden relative">
       <SatelliteMap
         dataConfig={dataConfig}
         layerVisibility={layerVisibility}

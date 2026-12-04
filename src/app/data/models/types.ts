@@ -28,8 +28,8 @@ export interface DataConfig {
 
 // Data source configuration
 export enum DataSourceType {
-  LOCAL = 'local',
-  SUPABASE = 'supabase'
+  LOCAL = "local",
+  SUPABASE = "supabase",
 }
 
 export interface DataSourceConfig {
@@ -101,4 +101,4 @@ export interface Allocation {
 export interface ServiceArea {
   service_area_id: string;
   geom: GeoJSON.Geometry;
-} 
+}

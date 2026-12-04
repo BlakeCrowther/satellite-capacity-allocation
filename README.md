@@ -39,12 +39,14 @@ The system enables operators to quickly identify demand patterns, capacity const
 ### Installation
 
 1. Clone the repository:
+
    ```bash
    git clone https://github.com/yourusername/satellite-capacity-allocation.git
    cd satellite-capacity-allocation
    ```
 
 2. Install dependencies:
+
    ```bash
    npm install
    # or
@@ -52,6 +54,7 @@ The system enables operators to quickly identify demand patterns, capacity const
    ```
 
 3. Start the development server:
+
    ```bash
    npm run dev
    # or
@@ -98,13 +101,13 @@ The system uses a synthetic dataset that mirrors real satellite network data whi
    ```bash
    # Create a virtual environment
    python -m venv venv
-   
+
    # Activate the virtual environment
    # On Windows:
    venv\Scripts\activate
    # On macOS/Linux:
    source venv/bin/activate
-   
+
    # Install required packages
    pip install -r requirements.txt
    ```
@@ -112,6 +115,7 @@ The system uses a synthetic dataset that mirrors real satellite network data whi
 ### Generating the Data
 
 To generate all data at once, run:
+
 ```bash
 npm run generate-all-data
 # or
@@ -127,6 +131,7 @@ This will create the following components in sequence:
 5. **Allocation Distribution**: Calculates how capacity is distributed to meet demand based on proportional allocation algorithms
 
 You can also run individual data generation scripts if needed:
+
 ```bash
 npm run generate-beams-py           # Generate satellite beam geometries
 npm run generate-supply-py          # Generate supply data
