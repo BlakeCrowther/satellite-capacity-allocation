@@ -1,5 +1,6 @@
 "use client";
 
+import { FORECASTS, PROJECTIONS } from "../config/scenarios";
 import { DataConfig, Experiment } from "../data/models/types";
 import React, { useEffect, useRef, useState } from "react";
 
@@ -153,17 +154,6 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
     }
   };
 
-  // Available forecasts and projections for selection
-  const forecasts = [
-    { id: "base_forecast", name: "Baseline Forecast" },
-    { id: "peak_forecast", name: "Peak Demand Forecast" },
-  ];
-
-  const projections = [
-    { id: "baseline", name: "Baseline Capacity" },
-    { id: "optimized", name: "Optimized Capacity" },
-  ];
-
   // Satellite options
   const satellites = [
     { id: "USA-SAT", name: "USA-SAT" },
@@ -273,7 +263,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
             }
           >
             <option value="">Select Forecast</option>
-            {forecasts.map((forecast) => (
+            {FORECASTS.map((forecast) => (
               <option key={forecast.id} value={forecast.id}>
                 {forecast.name}
               </option>
@@ -297,7 +287,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
             }
           >
             <option value="">Select Projection</option>
-            {projections.map((projection) => (
+            {PROJECTIONS.map((projection) => (
               <option key={projection.id} value={projection.id}>
                 {projection.name}
               </option>

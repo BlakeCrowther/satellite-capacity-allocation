@@ -1,18 +1,21 @@
 import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { FORECASTS, PROJECTIONS } from "../../config/scenarios";
 import { dataService } from "./DataService";
 
 // DataService turns a missing or malformed data file into an empty array, so the map silently renders nothing.
 // This loads every dataset the control panel can select from public/ and checks it matches the selection.
-// Keep these ids in step with the forecast and projection options in ControlPanel.tsx.
-const forecastIds = ["base_forecast", "peak_forecast"];
-const projectionIds = ["baseline", "optimized"];
+const forecastIds = FORECASTS.map((forecast) => forecast.id);
+const projectionIds = PROJECTIONS.map((projection) => projection.id);
+const publicDir = new URL("../../../../public/", import.meta.url);
 
 beforeEach(() => {
   vi.stubGlobal("fetch", async (url: string) => {
     try {
-      return new Response(await readFile(path.join("public", url), "utf8"));
+      return new Response(
+        await readFile(fileURLToPath(new URL(`.${url}`, publicDir)), "utf8"),
+      );
     } catch {
       return new Response(null, {
         status: 404,
@@ -62,6 +65,15 @@ it.each(projectionIds)(
     );
   },
 );
+
+it("has experiments that pick an offered forecast and projection", async () => {
+  const experiments = await dataService.getExperiments();
+  expect(experiments.length).toBeGreaterThan(0);
+  for (const experiment of experiments) {
+    expect(forecastIds).toContain(experiment.forecast_id);
+    expect(projectionIds).toContain(experiment.projection_id);
+  }
+});
 
 it("has satellite coverage and service areas", async () => {
   expect((await dataService.getSatelliteCoverage()).length).toBeGreaterThan(0);

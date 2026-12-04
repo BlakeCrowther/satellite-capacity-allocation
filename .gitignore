@@ -51,3 +51,6 @@ venv/
 
 # agent worktrees
 .claude/worktrees/
+
+# PR evidence (screenshots, pages)
+.artifacts/

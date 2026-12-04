@@ -33,7 +33,7 @@ The system enables operators to quickly identify demand patterns, capacity const
 
 ### Prerequisites
 
-- Node.js 24 (see `.nvmrc`) with corepack, which provides pnpm
+- Node.js 24 (see `.nvmrc`); run `corepack enable` once so `pnpm` matches the version in `package.json`
 - [uv](https://docs.astral.sh/uv/) for the Python data scripts and their checks
 
 ### Installation
