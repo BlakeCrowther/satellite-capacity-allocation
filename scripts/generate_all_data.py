@@ -41,4 +41,4 @@ generate_allocations(data_dir)
 
 print("\nAll mock data successfully generated!")
 print(f"Files created in: {os.path.abspath(data_dir)}")
-print("You can now start the application with 'npm run dev'")
+print("You can now start the application with 'pnpm dev'")

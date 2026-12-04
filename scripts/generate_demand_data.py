@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 import json
+import math
 import random
 import uuid
-import math
-import shapely.geometry as sg
-from pathlib import Path
 from datetime import datetime, timedelta
+from pathlib import Path
+
+import shapely.geometry as sg
 
 # Regions to generate demand points - renamed to avoid confusion
 # These are geographical regions, not service areas
@@ -120,7 +121,7 @@ def generate_demand_data(forecast_id, service_areas, hours=24):
     timestamps = [(start_time + timedelta(hours=h)).isoformat() for h in range(hours)]
 
     # Generate demand points for each region
-    for region_name, regions in GEOGRAPHICAL_REGIONS.items():
+    for regions in GEOGRAPHICAL_REGIONS.values():
         for region in regions:
             for _ in range(region["point_count"]):
                 # Generate a random location within the region
@@ -211,7 +212,7 @@ def generate_all_demand():
     with open(data_dir / "demand.json", "w") as f:
         json.dump(all_demand_data, f, indent=2)
 
-    print(f"Generated demand data:")
+    print("Generated demand data:")
     for forecast_id in forecasts:
         count = len([d for d in all_demand_data if d["forecast_id"] == forecast_id])
         points = count // 24  # Divide by hours to get unique points

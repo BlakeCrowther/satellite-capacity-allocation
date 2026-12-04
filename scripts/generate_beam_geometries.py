@@ -272,7 +272,7 @@ def generate_all_beams():
             f"Wrote {len(all_beams)} combined beams to {(data_dir / 'coverage.json').absolute()}"
         )
 
-    print(f"Generated beam geometries:")
+    print("Generated beam geometries:")
     print(f"- USA: {len(usa_beams)} beams")
     print(f"- North America: {len(na_beams)} beams")
     print(f"- Europe: {len(eu_beams)} beams")

@@ -1,0 +1,4 @@
+# Tracked but generated: never hand-formatted. Gitignored paths are skipped already.
+pnpm-lock.yaml
+# written by scripts/ (pnpm generate-all-data)
+public/data/mock/

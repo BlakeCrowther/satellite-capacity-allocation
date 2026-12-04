@@ -47,3 +47,10 @@ __pycache__/
 
 # Virtual environment
 venv/
+.venv/
+
+# agent worktrees
+.claude/worktrees/
+
+# PR evidence (screenshots, pages)
+.artifacts/

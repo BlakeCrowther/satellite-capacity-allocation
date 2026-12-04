@@ -45,7 +45,7 @@ const ALLOCATION_COLOR_RANGE = [
 // Process GeoJSON for rendering
 const processCoverageData = (
   coverageData: SatelliteCoverage[],
-  selectedSatellites?: string[]
+  selectedSatellites?: string[],
 ): Feature<Geometry, GeoJsonProperties>[] => {
   return coverageData
     .filter(
@@ -53,7 +53,7 @@ const processCoverageData = (
         // Only show satellites that are explicitly selected
         selectedSatellites &&
         selectedSatellites.length > 0 &&
-        selectedSatellites.includes(coverage.satellite_id)
+        selectedSatellites.includes(coverage.satellite_id),
     )
     .map((coverage) => {
       return {
@@ -153,7 +153,7 @@ const SatelliteMap: React.FC<SatelliteMapProps> = ({
       // Fetch demand data
       const demand = await dataService.getDemandData(
         dataConfig.forecast_id,
-        dataConfig.epoch
+        dataConfig.epoch,
       );
       setDemandData(demand);
 
@@ -173,12 +173,12 @@ const SatelliteMap: React.FC<SatelliteMapProps> = ({
       if (dataConfig.forecast_id && dataConfig.projection_id) {
         try {
           console.log(
-            `Fetching allocations for forecast: ${dataConfig.forecast_id}, projection: ${dataConfig.projection_id}, epoch: ${dataConfig.epoch}`
+            `Fetching allocations for forecast: ${dataConfig.forecast_id}, projection: ${dataConfig.projection_id}, epoch: ${dataConfig.epoch}`,
           );
           const allocations = await dataService.getAllocationDataForExperiment(
             dataConfig.forecast_id,
             dataConfig.projection_id,
-            dataConfig.epoch
+            dataConfig.epoch,
           );
           console.log(`Received ${allocations.length} allocations`);
           setAllocationData(allocations);
@@ -228,7 +228,7 @@ const SatelliteMap: React.FC<SatelliteMapProps> = ({
   // Aggregate allocation data by H3 cell
   const aggregatedAllocations = useMemo(() => {
     console.log(
-      `Processing ${allocationData.length} allocations for H3 visualization`
+      `Processing ${allocationData.length} allocations for H3 visualization`,
     );
 
     if (allocationData.length === 0) {
@@ -254,7 +254,7 @@ const SatelliteMap: React.FC<SatelliteMapProps> = ({
         try {
           h3Index = latLngToCell(latitude, longitude, h3Resolution);
           console.log(
-            `Generated H3 index ${h3Index} for coordinates ${latitude}, ${longitude}`
+            `Generated H3 index ${h3Index} for coordinates ${latitude}, ${longitude}`,
           );
         } catch (error) {
           console.error("Failed to generate H3 index for allocation:", error);
@@ -290,7 +290,7 @@ const SatelliteMap: React.FC<SatelliteMapProps> = ({
     });
 
     console.log(
-      `Created ${result.length} H3 cells for allocation visualization`
+      `Created ${result.length} H3 cells for allocation visualization`,
     );
     if (result.length > 0) {
       console.log("Sample H3 cell:", result[0]);
@@ -306,7 +306,7 @@ const SatelliteMap: React.FC<SatelliteMapProps> = ({
   const demandColorScale = useMemo(() => {
     return createColorScale(
       [demandRange.min, demandRange.max],
-      DEMAND_COLOR_RANGE as [number, number, number][]
+      DEMAND_COLOR_RANGE as [number, number, number][],
     );
   }, [demandRange]);
 
@@ -319,7 +319,7 @@ const SatelliteMap: React.FC<SatelliteMapProps> = ({
     // Create a scale for values that don't meet demand (0 to 1.0)
     const colorScale = createColorScale(
       [0, 1.0], // Domain from 0 to 1.0
-      ALLOCATION_COLOR_RANGE
+      ALLOCATION_COLOR_RANGE,
     );
 
     // Create a function that returns the appropriate color based on the value
@@ -392,7 +392,7 @@ const SatelliteMap: React.FC<SatelliteMapProps> = ({
 
     // Only use supply data from the selected projection
     const filteredSupply = supplyData.filter(
-      (supply) => supply.projection_id === dataConfig.projection_id
+      (supply) => supply.projection_id === dataConfig.projection_id,
     );
 
     // Group and sum supply capacity by service area
@@ -417,7 +417,7 @@ const SatelliteMap: React.FC<SatelliteMapProps> = ({
 
     // Filter demand data by forecast
     const filteredDemand = demandData.filter(
-      (demand) => demand.forecast_id === dataConfig.forecast_id
+      (demand) => demand.forecast_id === dataConfig.forecast_id,
     );
 
     // Group and sum demand by service area
@@ -614,7 +614,7 @@ const SatelliteMap: React.FC<SatelliteMapProps> = ({
             // Show supply, demand, and difference
             if (demand > 0) {
               return `${serviceAreaId}\n${Math.round(supply)} vs ${Math.round(
-                demand
+                demand,
               )}\n${difference < 0 ? "" : "+"}${Math.round(difference)}`;
             }
           }
@@ -650,7 +650,7 @@ const SatelliteMap: React.FC<SatelliteMapProps> = ({
       }),
   ].filter(
     (layer) =>
-      layer !== false && layer !== null && layer !== "" && layer !== undefined
+      layer !== false && layer !== null && layer !== "" && layer !== undefined,
   );
 
   // Tooltip
@@ -698,13 +698,13 @@ const SatelliteMap: React.FC<SatelliteMapProps> = ({
             }</div>
             <div><strong>Status:</strong> <span class="${colorClass}">${status}</span></div>
             <div><strong>Demand:</strong> ${hoveredObject.demand_mbps.toFixed(
-              2
+              2,
             )} Mbps</div>
             <div><strong>Allocated:</strong> ${hoveredObject.allocated_mbps.toFixed(
-              2
+              2,
             )} Mbps</div>
             <div><strong>Unmet Demand:</strong> ${unmetDemand.toFixed(
-              2
+              2,
             )} Mbps</div>
             <div><strong>Demand Met:</strong> <span class="${colorClass}">${percentMet}%</span></div>
             <div><strong>Entities:</strong> ${hoveredObject.count}</div>
@@ -720,7 +720,7 @@ const SatelliteMap: React.FC<SatelliteMapProps> = ({
         content = `
           <div>
             <div><strong>Demand:</strong> ${hoveredObject.demand_mbps.toFixed(
-              2
+              2,
             )} Mbps</div>
             <div><strong>Service Area:</strong> ${
               hoveredObject.service_area
@@ -760,8 +760,8 @@ const SatelliteMap: React.FC<SatelliteMapProps> = ({
               <div><strong>Difference:</strong> <span class="${
                 difference < 0 ? "text-red-500" : "text-green-500"
               }">${difference < 0 ? "" : "+"}${difference.toFixed(
-            0
-          )} Mbps</span></div>
+                0,
+              )} Mbps</span></div>
               <div class="text-xs mt-1 text-gray-300">${
                 difference < 0
                   ? "Demand exceeds available supply"
@@ -775,7 +775,7 @@ const SatelliteMap: React.FC<SatelliteMapProps> = ({
             <div>
               <div><strong>Service Area ID:</strong> ${serviceAreaId}</div>
               <div><strong>Total Supply:</strong> ${supply.toFixed(
-                0
+                0,
               )} Mbps</div>
               <div><strong>Projection:</strong> ${
                 dataConfig.projection_id
@@ -797,7 +797,7 @@ const SatelliteMap: React.FC<SatelliteMapProps> = ({
 
     return (
       <div
-        className='absolute z-10 pointer-events-none p-2 rounded-md bg-black/80 text-white text-xs max-w-xs'
+        className="absolute z-10 pointer-events-none p-2 rounded-md bg-black/80 text-white text-xs max-w-xs"
         style={{
           left: pointerPosition.x,
           top: pointerPosition.y,
@@ -808,7 +808,7 @@ const SatelliteMap: React.FC<SatelliteMapProps> = ({
   };
 
   return (
-    <div className='relative w-full h-full'>
+    <div className="relative w-full h-full">
       <div
         ref={mapContainer}
         style={{ position: "absolute", width: "100%", height: "100%" }}

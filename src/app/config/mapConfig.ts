@@ -3,7 +3,6 @@ import { ViewState } from "../data/models/types";
 // Default H3 resolution for demand aggregation
 export const DEFAULT_H3_RESOLUTION = 3;
 
-
 // Default map view state that will be shared across components
 export const DEFAULT_VIEW_STATE: ViewState = {
   longitude: -40,
@@ -17,4 +16,4 @@ export const DEFAULT_VIEW_STATE: ViewState = {
 export const DEFAULT_VIEW_STATE_3D = {
   pitch: 30,
   elevationScale: 15,
-}; 
+};

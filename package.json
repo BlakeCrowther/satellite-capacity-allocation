@@ -3,16 +3,25 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "bootstrap": "pnpm install && uv sync --locked",
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "generate-beams-py": "python scripts/generate_beam_geometries.py",
-    "generate-supply-py": "python scripts/generate_supply_data.py",
-    "generate-demand-py": "python scripts/generate_demand_data.py",
-    "generate-service-areas-py": "python scripts/generate_service_areas.py",
-    "generate-allocations-py": "python scripts/generate_allocations.py",
-    "generate-all-data": "python scripts/generate_all_data.py"
+    "lint": "prettier --check --cache . && eslint --cache --cache-location node_modules/.cache/eslint/ . && uv run ruff check && uv run ruff format --check && tools/check-doc-frontmatter",
+    "format": "prettier --write --cache . && uv run ruff format",
+    "typecheck": "tsc --noEmit && uv run pyright",
+    "test": "vitest run",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test",
+    "generate-beams-py": "uv run python scripts/generate_beam_geometries.py",
+    "generate-supply-py": "uv run python scripts/generate_supply_data.py",
+    "generate-demand-py": "uv run python scripts/generate_demand_data.py",
+    "generate-service-areas-py": "uv run python scripts/generate_service_areas.py",
+    "generate-allocations-py": "uv run python scripts/generate_allocations.py",
+    "generate-all-data": "uv run python scripts/generate_all_data.py"
+  },
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": "24.x"
   },
   "dependencies": {
     "@deck.gl/carto": "^9.1.5",
@@ -28,16 +37,20 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@eslint/compat": "^2.1.1",
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
     "@types/d3-scale": "^4.0.9",
-    "@types/node": "^20",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.2.2",
+    "prettier": "^3.10.2",
     "tailwindcss": "^4",
     "ts-node": "^10.9.2",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }

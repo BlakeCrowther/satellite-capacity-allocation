@@ -1,0 +1,3 @@
+# sharp ships prebuilt binaries (@img/sharp-*); its install script only rebuilds from source.
+allowBuilds:
+  sharp: false

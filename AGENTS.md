@@ -1,5 +1,25 @@
 # satellite-capacity-allocation
 
+Next.js app (`src/app/`) that maps synthetic satellite demand, supply and capacity allocation with deck.gl. The data in `public/data/mock/` is written by the Python generators in `scripts/`.
+
+## Commands
+
+Fresh worktree: run `pnpm bootstrap` first. It needs Node 24 (`.nvmrc`) and uv; run `corepack enable` once so `pnpm` matches `packageManager`.
+
+| Command                  | Does                                                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------------------------------- |
+| `pnpm bootstrap`         | installs pnpm packages and the uv Python environment                                                    |
+| `pnpm dev`               | Next.js dev server                                                                                      |
+| `pnpm lint`              | format check and lint for TypeScript (Prettier, ESLint) and Python (Ruff), plus doc frontmatter         |
+| `pnpm format`            | rewrites files with Prettier and Ruff                                                                   |
+| `pnpm typecheck`         | `tsc` for the app, Pyright (basic mode) for `scripts/`                                                  |
+| `pnpm test`              | Vitest: every dataset the control panel can select (`src/app/config/scenarios.ts`) loads from `public/` |
+| `pnpm verify`            | lint, typecheck, test; CI runs it on every PR                                                           |
+| `pnpm generate-all-data` | rewrites `public/data/mock/` (`generate-*-py` scripts run one generator)                                |
+
+- One command surface: Python is tooling for the data, so its checks run inside the pnpm scripts (no Makefile). Python deps live in `pyproject.toml` and `uv.lock`; run scripts with `uv run`.
+- `public/data/mock/` is generated, so `.prettierignore` skips it. Regenerate it rather than editing it by hand.
+
 <!-- dev-home:standards:start -->
 <!-- Managed by dev-home sync-standards.sh. Edit repo-rules.md in dev-home, not here. -->
 
