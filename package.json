@@ -7,8 +7,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "prettier --check . && eslint . && uv run ruff check && uv run ruff format --check && tools/check-doc-frontmatter",
-    "format": "prettier --write . && uv run ruff format",
+    "lint": "prettier --check --cache . && eslint --cache --cache-location node_modules/.cache/eslint/ . && uv run ruff check && uv run ruff format --check && tools/check-doc-frontmatter",
+    "format": "prettier --write --cache . && uv run ruff format",
     "typecheck": "tsc --noEmit && uv run pyright",
     "test": "vitest run",
     "verify": "pnpm lint && pnpm typecheck && pnpm test",
@@ -37,6 +37,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@eslint/compat": "^2.1.1",
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
     "@types/d3-scale": "^4.0.9",

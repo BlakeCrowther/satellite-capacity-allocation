@@ -32,9 +32,8 @@ afterEach(() => {
 describe.each(forecastIds)("forecast %s", (forecastId) => {
   it("has demand points tagged with the forecast", async () => {
     const demand = await dataService.getDemandData(forecastId);
-    expect(demand.length).toBeGreaterThan(0);
-    expect(demand.every((point) => point.forecast_id === forecastId)).toBe(
-      true,
+    expect(new Set(demand.map((point) => point.forecast_id))).toEqual(
+      new Set([forecastId]),
     );
   });
 
@@ -45,12 +44,9 @@ describe.each(forecastIds)("forecast %s", (forecastId) => {
         forecastId,
         projectionId,
       );
-      expect(allocations.length).toBeGreaterThan(0);
-      expect(
-        allocations.every(
-          (allocation) => allocation.forecast_id === forecastId,
-        ),
-      ).toBe(true);
+      expect(new Set(allocations.map((row) => row.forecast_id))).toEqual(
+        new Set([forecastId]),
+      );
     },
   );
 });
@@ -59,9 +55,8 @@ it.each(projectionIds)(
   "has supply tagged with projection %s",
   async (projectionId) => {
     const supply = await dataService.getSupplyData(projectionId);
-    expect(supply.length).toBeGreaterThan(0);
-    expect(supply.every((row) => row.projection_id === projectionId)).toBe(
-      true,
+    expect(new Set(supply.map((row) => row.projection_id))).toEqual(
+      new Set([projectionId]),
     );
   },
 );

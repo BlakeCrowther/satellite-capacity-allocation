@@ -1,5 +1,6 @@
-import { dirname } from "path";
+import { dirname, join } from "path";
 import { fileURLToPath } from "url";
+import { includeIgnoreFile } from "@eslint/compat";
 import { FlatCompat } from "@eslint/eslintrc";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -10,16 +11,7 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
-  {
-    ignores: [
-      ".next/",
-      "out/",
-      "build/",
-      "next-env.d.ts",
-      ".venv/",
-      ".claude/worktrees/",
-    ],
-  },
+  includeIgnoreFile(join(__dirname, ".gitignore")),
   ...compat.extends("next/core-web-vitals", "next/typescript"),
 ];
 
