@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 import json
 import random
-from pathlib import Path
 from datetime import datetime, timedelta
+from pathlib import Path
 
 # Satellite coverage regions
 SATELLITE_COVERAGE = {
@@ -301,7 +301,7 @@ def generate_supply_data():
         [p for p in all_supply_data if p["projection_id"] == "optimized"]
     )
 
-    print(f"Generated supply data:")
+    print("Generated supply data:")
     print(f"- Baseline projection: {baseline_count} records")
     print(f"- Optimized projection: {optimized_count} records")
     print(f"- Total supply records: {len(all_supply_data)}")

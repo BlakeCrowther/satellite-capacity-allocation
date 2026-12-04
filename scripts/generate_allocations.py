@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import json
-from pathlib import Path
 from collections import defaultdict
+from pathlib import Path
 
 
 def load_json_file(file_path):
@@ -65,13 +65,6 @@ def allocate_capacity(demand_data, supply_by_service_area, forecast_id):
 
         # Calculate total demand for this service area and epoch
         total_demand = sum(entity["demand_mbps"] for entity in entities)
-
-        # Calculate allocation ratio
-        # If supply exceeds demand, all entities get what they want
-        # Otherwise, allocate proportionally based on demand
-        allocation_ratio = (
-            min(1.0, total_supply / total_demand) if total_demand > 0 else 0
-        )
 
         # Distribute capacity to entities
         remaining_supply = total_supply
@@ -194,16 +187,16 @@ def summarize_allocations(allocations):
     summary = defaultdict(lambda: defaultdict(dict))
 
     # Group allocations by experiment and service area
-    for exp in set(a["experiment"] for a in allocations):
+    for exp in {a["experiment"] for a in allocations}:
         exp_allocations = [a for a in allocations if a["experiment"] == exp]
 
-        for service_area in set(a["service_area"] for a in exp_allocations):
+        for service_area in {a["service_area"] for a in exp_allocations}:
             area_allocations = [
                 a for a in exp_allocations if a["service_area"] == service_area
             ]
 
             # Only count unique entities per service area (avoid counting epochs)
-            entity_ids = set(a["entity_id"] for a in area_allocations)
+            entity_ids = {a["entity_id"] for a in area_allocations}
             unique_entities = len(entity_ids)
 
             # Calculate average satisfaction and total allocated vs demanded
