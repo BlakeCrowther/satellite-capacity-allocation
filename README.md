@@ -33,8 +33,8 @@ The system enables operators to quickly identify demand patterns, capacity const
 
 ### Prerequisites
 
-- Node.js 18.x or later
-- npm or yarn
+- Node.js 24 (see `.nvmrc`) with corepack, which provides pnpm
+- [uv](https://docs.astral.sh/uv/) for the Python data scripts and their checks
 
 ### Installation
 
@@ -45,23 +45,21 @@ The system enables operators to quickly identify demand patterns, capacity const
    cd satellite-capacity-allocation
    ```
 
-2. Install dependencies:
+2. Install dependencies (pnpm packages and the uv Python environment):
 
    ```bash
-   npm install
-   # or
-   yarn install
+   pnpm bootstrap
    ```
 
 3. Start the development server:
 
    ```bash
-   npm run dev
-   # or
-   yarn dev
+   pnpm dev
    ```
 
 4. Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
+
+Run `pnpm verify` (lint, typecheck, test) before opening a PR; CI runs it too.
 
 ## Usage
 
@@ -97,29 +95,16 @@ The system uses a synthetic dataset that mirrors real satellite network data whi
 
 ### Prerequisites for Data Generation
 
-1. Set up a Python environment (Python 3.8+ recommended):
-   ```bash
-   # Create a virtual environment
-   python -m venv venv
-
-   # Activate the virtual environment
-   # On Windows:
-   venv\Scripts\activate
-   # On macOS/Linux:
-   source venv/bin/activate
-
-   # Install required packages
-   pip install -r requirements.txt
-   ```
+`pnpm bootstrap` installs the Python environment with uv from `pyproject.toml` and `uv.lock` (Python version in `.python-version`).
 
 ### Generating the Data
 
 To generate all data at once, run:
 
 ```bash
-npm run generate-all-data
+pnpm generate-all-data
 # or
-python scripts/generate_all_data.py
+uv run python scripts/generate_all_data.py
 ```
 
 This will create the following components in sequence:
@@ -133,11 +118,11 @@ This will create the following components in sequence:
 You can also run individual data generation scripts if needed:
 
 ```bash
-npm run generate-beams-py           # Generate satellite beam geometries
-npm run generate-supply-py          # Generate supply data
-npm run generate-service-areas-py   # Generate service areas
-npm run generate-demand-py          # Generate demand data
-npm run generate-allocations-py     # Generate allocation distributions
+pnpm generate-beams-py           # Generate satellite beam geometries
+pnpm generate-supply-py          # Generate supply data
+pnpm generate-service-areas-py   # Generate service areas
+pnpm generate-demand-py          # Generate demand data
+pnpm generate-allocations-py     # Generate allocation distributions
 ```
 
 All generated data is saved in the `public/data/mock/` directory, making it immediately available to the visualization application.
