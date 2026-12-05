@@ -1,3 +1,5 @@
 # sharp ships prebuilt binaries (@img/sharp-*); its install script only rebuilds from source.
 allowBuilds:
   sharp: false
+overrides:
+  next>postcss: 8.5.23
