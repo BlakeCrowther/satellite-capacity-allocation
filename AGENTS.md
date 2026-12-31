@@ -29,12 +29,13 @@ Shared across Blake's repos. Repo-specific sections of this file override these 
 
 ### Commands
 
-Exact commands are listed elsewhere in this file. Every repo has `bootstrap`, `dev`, `lint`, `typecheck`, `test`, `verify`; `services` if it has backing services.
+Exact commands are listed elsewhere in this file. Every repo has `bootstrap`, `dev`, `lint`, `format`, `typecheck`, `test`, `verify`; `services` if it has backing services.
 
 - Fresh worktree or sandbox: run `bootstrap` first. It never starts services. Never run `pnpm setup` (pnpm builtin; edits shell config).
 - Start services only when the task needs them (`services`, or `dev`).
 - Never hardcode ports. HTTP via portless (`PORT`); databases via `*_URL` vars in `.env`.
 - Agents and sandboxes run `dev` with `PORTLESS_HTTPS=0` (no local CA or sudo) or `PORTLESS=0` (no proxy).
+- Run `format` before committing; `lint` fails on unformatted files. Never hand-format or argue style: the formatter's defaults win.
 - Run `verify` before claiming done.
 - Package managers: pnpm for JS (`packageManager` field, `pnpm-lock.yaml`; never npm or yarn), uv for Python. Commands run as `pnpm <script>`.
 
@@ -53,7 +54,15 @@ Exact commands are listed elsewhere in this file. Every repo has `bootstrap`, `d
 - Branch `<type>/<slug>`. Rename agent-prefixed branches (`claude/`, `cursor/`, `codex/`) before the first push.
 - Commit subject `<type>(<scope>): <summary>`, imperative, lowercase, no period. Body says why.
 - Issue titles are plain prose naming the outcome. Never a type prefix (`feat:`, `docs:`, `epic:`): the `epic`/`feature`/`task` label and sub-issue links carry type and hierarchy. The prefix belongs to commits, branches and PR titles only.
-- PR title uses the commit subject format. PR body: Why, What, Testing, Evidence, Notes.
+- Before opening a PR, run `/code-review` then `/simplify` on the diff and apply what they find. If the change touches auth, secrets, permissions or CI, also run `/security-review`. Re-run `verify` afterward. Say in the PR body (Testing) which ran. Skip only for a docs-only or typo change, and say so.
+- Review rounds: at most 3 rounds of review fixes per PR. After the third, stop patching and reconsider the approach with Blake.
+- Repeated findings: when a review flags the same thing twice, move it into `REVIEW.md`, these rules, or a lint rule, so it stops coming back.
+- `REVIEW.md` tells reviewers what matters in the repo. Its managed block is synced from dev-home `review-rules.md`; repo-specific lines go below the block.
+- Open PRs ready for review, not as drafts, even if the agent's default says otherwise.
+- Merge mode: every task is "merge when checks pass" (the default) or "ask me first". Blake sets it in words, at the start or any time before the merge; the latest word wins. In "ask me first", add the `ask-first` label to the PR (create it if missing) and wait for Blake's yes. The label records the mode; only Blake's own words approve a merge or lift "ask me first".
+- Always ask first, unless Blake said to merge that specific change: a merge that deploys or publishes; deleting, migrating or reformatting stored data; auth, secrets or permissions; new costs; CI workflows or branch rules; shared agent rules (not their synced copies); a repo with no checks; a change that outgrew the request, or that you are unsure about.
+- Otherwise squash-merge your own PR without asking, once `verify` (or the repo's own checks, where it has no `verify`) passes on its latest commit, in CI or in the session with the output in the PR, with no conflicts or unanswered review comments. Pin the merge to the commit you checked (`gh pr merge --squash --match-head-commit <sha>`, or `sha` in the API). Never merge with a failing, missing or pending check, even where admin rights allow it. The one exception: a job GitHub never started because Actions minutes or billing ran out counts as not run, not failed, so run the same check in the session and say so in the PR. Then tell Blake what merged, with a link.
+- PR title uses the commit subject format. PR body follows `.github/pull_request_template.md`: Why, What, Testing, Risk, How to revert, Evidence, Notes.
 - New issues and PRs reach the Dev Board project through `.github/workflows/dev-board.yml`. If it didn't run (no secret yet), add the item: `gh project item-add 1 --owner BlakeCrowther --url <url>` (skip if `gh` lacks the `project` scope).
 - Evidence: screenshots and a short recording for UI changes; command and output for API/CLI/data changes. Media goes on the PR, never in git (`.artifacts/` is gitignored).
 
